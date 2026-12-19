@@ -1,0 +1,34 @@
+name: Lint Pull Request Title
+description: Check that a pull request title follows Conventional Commits.
+author: CruxStack
+branding:
+  icon: type
+  color: blue
+
+inputs:
+  pr-title:
+    description: Title to check.
+    default: ${{ github.event.pull_request.title }}
+  title-types:
+    description: Allowed types, separated by commas or lines. Defaults to feat, fix, docs, style, refactor, perf, test, build, ci, chore and revert.
+  title-scopes:
+    description: Allowed scopes, separated by commas or lines. Defaults to any scope.
+  title-scope-required:
+    description: Require a scope.
+    default: "false"
+  title-subject-pattern:
+    description: Regular expression the subject must match. Defaults to any subject.
+
+outputs:
+  title-type:
+    description: Type of the title, such as `feat`.
+  title-scope:
+    description: Scope of the title, or empty.
+  title-breaking:
+    description: Whether the title marks a breaking change with `!`.
+  title-subject:
+    description: Subject of the title.
+
+runs:
+  using: node24
+  main: dist/main.js
